@@ -9,6 +9,8 @@ An educational demo. The data is synthetic and nothing here is medical advice.
 
 ## Setup and run
 
+Requires Python 3.11 or newer.
+
 All code lives in `ai_personal_health_tracker/`. Run every command from that folder.
 
 ```bash
@@ -17,7 +19,7 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-A trained model and dataset are committed, so the app needs no extra step. To rebuild them:
+The repository includes a trained model and dataset. If `models/wellness_regression.joblib` is missing, run both commands below before starting the app. They also rebuild existing files:
 
 ```bash
 python src/generate_data.py   # overwrites data/health_data.csv
@@ -51,5 +53,5 @@ python src/train_model.py     # overwrites the model and models/metrics.json
 ## Gotchas
 
 - Dataset dates end on the day it is generated, so regenerating changes every date in the CSV.
-- `scikit-learn` is not pinned. A version different from the one that saved the model raises `InconsistentVersionWarning`. Retrain if that happens.
+- `scikit-learn` is pinned to the version that saved the model. If you change the pin, retrain.
 - There are no automated tests. After a change, run the app and check that the score, insights and both trend tabs load.
